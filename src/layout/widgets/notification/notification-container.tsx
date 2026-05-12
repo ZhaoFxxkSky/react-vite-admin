@@ -1,0 +1,24 @@
+import type { ButtonProps } from "antd";
+import type { NotificationItem } from "./types";
+
+import { useEffect, useState } from "react";
+
+import { fetchNotifications } from "@/api/notifications";
+import { NotificationPopup } from "./index";
+
+export function NotificationContainer({ ...restProps }: ButtonProps) {
+	const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+
+	useEffect(() => {
+		fetchNotifications().then((res) => {
+			setNotifications(res.data);
+		});
+	}, []);
+
+	return (
+		<NotificationPopup
+			notifications={notifications}
+			{...restProps}
+		/>
+	);
+}
